@@ -1,3 +1,19 @@
+import os
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/debug-env")
+def debug_env():
+    # Only return non-sensitive keys for verification
+    return {
+        "SECRET_KEY_present": "SECRET_KEY" in os.environ,
+        "DATABASE_URL_present": "DATABASE_URL" in os.environ,
+        "FERNET_KEY_present": "FERNET_KEY" in os.environ,
+    }
+
+
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
